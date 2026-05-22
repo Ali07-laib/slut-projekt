@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Produkter - Karmlivs</title>
+
+<meta name="description" content="Handla produkter från hela världen hos Karmlivs. Upptäck italiensk pasta, japansk ramen, mexikanska tacos och mycket mer med bra priser och snabb leverans.">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header>
+
+<h1>Karmlivs</h1>
+
+<div id="cart" class="cart-box">Kundvagn: 0</div>
+
+<button class="remove-btn" onclick="removeFromCart()">Ta bort varan</button>
+
+<nav>
+<a href="index.html">Hem</a>
+<a href="produkter.html">Produkter</a>
+<a href="nyheter.html">Nyheter</a>
+<a href="omoss.html">Om oss</a>
+<a href="kontakt.html">Kontakt</a>
+</nav>
+
+</header>
+
+<main>
+
+<h2 style="text-align:center; margin-top:30px;">Produkter från hela världen</h2>
+
+<div class="search-box">
+<input type="text" id="searchInput" placeholder="Sök produkter..." onkeyup="searchProducts()">
+</div>
+
+<div class="filters">
+<button onclick="filterProducts('all')">Alla</button>
+<button onclick="filterProducts('italien')">Italien</button>
+<button onclick="filterProducts('japan')">Japan</button>
+<button onclick="filterProducts('mexiko')">Mexiko</button>
+<button onclick="filterProducts('sverige')">Sverige</button>
+<button onclick="filterProducts('indien')">Indien</button>
+<button onclick="filterProducts('usa')">USA</button>
+<button onclick="filterProducts('syrien')">Syrien</button>
+<button onclick="filterProducts('kina')">Kina</button>
+</div>
+
+<section class="products">
+
+<div class="product" data-category="italien">
+<img src="img/produkter/pasta.webp" alt="Pasta" loading="lazy">
+<h3>Pasta</h3>
+<p>30 kr</p>
+<button onclick="addToCart('Pasta')">Köp</button>
+</div>
+
+<div class="product" data-category="italien">
+<img src="img/produkter/oliveolja.webp" alt="Olivolja" loading="lazy">
+<h3>Olivolja</h3>
+<p>89 kr</p>
+<button onclick="addToCart('Olivolja')">Köp</button>
+</div>
+
+<div class="product" data-category="italien">
+<img src="img/produkter/parmsen.webp" alt="Parmesan" loading="lazy">
+<h3>Parmesan</h3>
+<p>55 kr</p>
+<button onclick="addToCart('Parmesan')">Köp</button>
+</div>
+
+<div class="product" data-category="japan">
+<img src="img/produkter/sushi.webp" alt="Sushi ris" loading="lazy">
+<h3>Sushi ris</h3>
+<p>45 kr</p>
+<button onclick="addToCart('Sushi')">Köp</button>
+</div>
+
+<div class="product" data-category="japan">
+<img src="img/produkter/ramen.webp" alt="Ramen" loading="lazy">
+<h3>Ramen</h3>
+<p>35 kr</p>
+<button onclick="addToCart('Ramen')">Köp</button>
+</div>
+
+<div class="product" data-category="japan">
+<img src="img/produkter/matcha.webp" alt="Matcha" loading="lazy">
+<h3>Matcha</h3>
+<p>79 kr</p>
+<button onclick="addToCart('Matcha')">Köp</button>
+</div>
+
+<div class="product" data-category="mexiko">
+<img src="img/produkter/tacos.webp" alt="Tacos" loading="lazy">
+<h3>Tacos</h3>
+<p>25 kr</p>
+<button onclick="addToCart('Tacos')">Köp</button>
+</div>
+
+<div class="product" data-category="mexiko">
+<img src="img/produkter/jalapenos.webp" alt="Jalapeños" loading="lazy">
+<h3>Jalapeños</h3>
+<p>29 kr</p>
+<button onclick="addToCart('Jalapeños')">Köp</button>
+</div>
+
+<div class="product" data-category="mexiko">
+<img src="img/produkter/guacemelo mix.webp" alt="Guacamole mix" loading="lazy">
+<h3>Guacamole mix</h3>
+<p>39 kr</p>
+<button onclick="addToCart('Guacamole')">Köp</button>
+</div>
+
+<div class="product" data-category="sverige">
+<img src="img/produkter/lingonsylt.webp" alt="Lingonsylt" loading="lazy">
+<h3>Lingonsylt</h3>
+<p>49 kr</p>
+<button onclick="addToCart('Lingonsylt')">Köp</button>
+</div>
+
+<div class="product" data-category="sverige">
+<img src="img/produkter/pepparkakor.webp" alt="Pepparkakor" loading="lazy">
+<h3>Pepparkakor</h3>
+<p>35 kr</p>
+<button onclick="addToCart('Pepparkakor')">Köp</button>
+</div>
+
+<div class="product" data-category="sverige">
+<img src="img/produkter/västerost.webp" alt="Västerbottenost" loading="lazy">
+<h3>Västerbottenost</h3>
+<p>69 kr</p>
+<button onclick="addToCart('Västerbottenost')">Köp</button>
+</div>
+
+<div class="product" data-category="indien">
+<img src="img/produkter/currymix.webp" alt="Curry mix" loading="lazy">
+<h3>Curry mix</h3>
+<p>40 kr</p>
+<button onclick="addToCart('currymix')">Köp</button>
+</div>
+
+<div class="product" data-category="indien">
+<img src="img/produkter/nannbröd.webp" alt="Naanbröd" loading="lazy">
+<h3>Naanbröd</h3>
+<p>30 kr</p>
+<button onclick="addToCart('Nannbröd')">Köp</button>
+</div>
+
+<div class="product" data-category="indien">
+<img src="img/produkter/mango cutney.webp" alt="Mango chutney" loading="lazy">
+<h3>Mango chutney</h3>
+<p>45 kr</p>
+<button onclick="addToCart('Mango chutney')">Köp</button>
+</div>
+
+<div class="product" data-category="usa">
+<img src="img/produkter/bbq sauce.webp" alt="BBQ Sauce" loading="lazy">
+<h3>BBQ Sauce</h3>
+<p>35 kr</p>
+<button onclick="addToCart('BBQ Sauce')">Köp</button>
+</div>
+
+<div class="product" data-category="usa">
+<img src="img/produkter/pancake mix.webp" alt="Pancake mix" loading="lazy">
+<h3>Pancake mix</h3>
+<p>42 kr</p>
+<button onclick="addToCart('Pancake mix')">Köp</button>
+</div>
+
+<div class="product" data-category="usa">
+<img src="img/produkter/popcorn.webp" alt="Popcorn" loading="lazy">
+<h3>Popcorn</h3>
+<p>25 kr</p>
+<button onclick="addToCart('Popcorn')">Köp</button>
+</div>
+
+<div class="product" data-category="syrien">
+<img src="img/produkter/pitabröd.webp" alt="Pitabröd" loading="lazy">
+<h3>Pitabröd</h3>
+<p>20 kr</p>
+<button onclick="addToCart('Pitabröd')">Köp</button>
+</div>
+
+<div class="product" data-category="syrien">
+<img src="img/produkter/falafel mix.webp" alt="Falafel mix" loading="lazy">
+<h3>Falafel mix</h3>
+<p>35 kr</p>
+<button onclick="addToCart('Falafel mix')">Köp</button>
+</div>
+
+<div class="product" data-category="syrien">
+<img src="img/produkter/baklava.webp" alt="Baklava" loading="lazy">
+<h3>Baklava</h3>
+<p>49 kr</p>
+<button onclick="addToCart('Baklava')">Köp</button>
+</div>
+
+<div class="product" data-category="kina">
+<img src="img/produkter/dumplings.webp" alt="Dumplings" loading="lazy">
+<h3>Dumplings</h3>
+<p>45 kr</p>
+<button onclick="addToCart('Dumplings')">Köp</button>
+</div>
+
+<div class="product" data-category="kina">
+<img src="img/produkter/nudlar.webp" alt="Nudlar" loading="lazy">
+<h3>Nudlar</h3>
+<p>30 kr</p>
+<button onclick="addToCart('Nudlar')">Köp</button>
+</div>
+
+<div class="product" data-category="kina">
+<img src="img/produkter/sojasås.webp" alt="Sojasås" loading="lazy">
+<h3>Sojasås</h3>
+<p>35 kr</p>
+<button onclick="addToCart('Sojasås')">Köp</button>
+</div>
+
+</section>
+
+</main>
+
+<footer class="footer">
+<p>© 2026 Karmlivs</p>
+<p>Kontakt: karm.alhariri@elev.ga.ntig.se</p>
+</footer>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
